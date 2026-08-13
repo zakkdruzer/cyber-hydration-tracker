@@ -15,7 +15,7 @@
                 {{ vasosTomados }} / {{ metaDiaria }} refrigerantes
               </h2>
               <p class="cyber-status">
-                Nivel actual de refrigeración del piloto.
+                {{ textoEstado }}
               </p>
             </div>
 
@@ -57,6 +57,22 @@
                 min="1"
               />
             </div>
+
+            <!-- Barra de progreso -->
+            <div class="mb-3">
+              <div class="progress cyber-progress">
+                <div
+                  class="progress-bar cyber-progress-bar"
+                  role="progressbar"
+                  :style="{ width: porcentajeProgreso + '%' }"
+                  :aria-valuenow="porcentajeProgreso"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                >
+                  {{ porcentajeProgreso }}%
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -65,12 +81,9 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
-// Cantidad de "refrigerantes" (vasos) tomados hoy.
 const vasosTomados = ref(0)
-
-// Meta diaria de refrigerantes que el usuario quiere alcanzar.
 const metaDiaria = ref(8)
 
 function sumarVaso() {
@@ -86,10 +99,40 @@ function restarVaso() {
 function reiniciarContador() {
   vasosTomados.value = 0
 }
+
+/**
+ * Calcula cuántos vasos faltan para alcanzar la meta.
+ * Es un valor derivado, por eso usamos computed.
+ */
+const vasosRestantes = computed(() => {
+  const restantes = metaDiaria.value - vasosTomados.value
+  return restantes > 0 ? restantes : 0
+})
+
+/**
+ * Calcula el porcentaje de progreso de la meta.
+ * También es un valor derivado.
+ */
+const porcentajeProgreso = computed(() => {
+  if (metaDiaria.value <= 0) return 0
+  const progreso = (vasosTomados.value / metaDiaria.value) * 100
+  return Math.min(progreso, 100).toFixed(0)
+})
+
+/**
+ * Texto de estado que se muestra al usuario.
+ */
+const textoEstado = computed(() => {
+  if (metaDiaria.value <= 0) {
+    return 'Define una meta válida para comenzar.'
+  }
+
+  return `Faltan ${vasosRestantes.value} refrigerantes para alcanzar la meta.`
+})
 </script>
 
 <style scoped>
-/* Estilos previos + nuevos para el input */
+/* Estilos previos + barra de progreso */
 .cyber-card {
   background: rgba(17, 24, 39, 0.8);
   border: 1px solid #374151;
@@ -142,5 +185,16 @@ function reiniciarContador() {
   border-color: #38bdf8;
   color: #e5e7eb;
   box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.25);
+}
+
+.cyber-progress {
+  background: rgba(31, 41, 55, 0.7);
+  border: 1px solid #374151;
+}
+
+.cyber-progress-bar {
+  background: linear-gradient(90deg, #38bdf8, #22d3ee);
+  color: #0b0f19;
+  font-weight: 700;
 }
 </style>
