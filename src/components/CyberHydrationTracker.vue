@@ -109,8 +109,15 @@ import { ref, computed } from 'vue'
 const vasosTomados = ref(0)
 const metaDiaria = ref(8)
 
+/**
+ * Suma un vaso/refrigerante al contador.
+ * No permite superar la meta diaria establecida.
+ */
 function sumarVaso() {
-  vasosTomados.value++
+  // Solo suma si aún no se ha alcanzado o superado la meta.
+  if (vasosTomados.value < metaDiaria.value) {
+    vasosTomados.value++
+  }
 }
 
 function restarVaso() {
