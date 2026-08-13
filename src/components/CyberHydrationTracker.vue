@@ -12,7 +12,7 @@
             <!-- Contador principal -->
             <div class="text-center mb-4">
               <h2 class="cyber-counter">
-                {{ vasosTomados }} refrigerantes
+                {{ vasosTomados }} / {{ metaDiaria }} refrigerantes
               </h2>
               <p class="cyber-status">
                 Nivel actual de refrigeración del piloto.
@@ -43,6 +43,20 @@
                 +1
               </button>
             </div>
+
+            <!-- Input para meta diaria -->
+            <div class="mb-4">
+              <label for="metaDiariaInput" class="form-label cyber-label">
+                Meta diaria de refrigerantes
+              </label>
+              <input
+                id="metaDiariaInput"
+                v-model.number="metaDiaria"
+                type="number"
+                class="form-control cyber-input"
+                min="1"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -54,36 +68,28 @@
 import { ref } from 'vue'
 
 // Cantidad de "refrigerantes" (vasos) tomados hoy.
-// Usamos ref porque es un valor simple que vamos a modificar directamente.
 const vasosTomados = ref(0)
 
-/**
- * Suma un vaso/refrigerante al contador.
- */
+// Meta diaria de refrigerantes que el usuario quiere alcanzar.
+const metaDiaria = ref(8)
+
 function sumarVaso() {
   vasosTomados.value++
 }
 
-/**
- * Resta un vaso/refrigerante al contador.
- * Solo se ejecuta si hay al menos un vaso tomado.
- */
 function restarVaso() {
   if (vasosTomados.value > 0) {
     vasosTomados.value--
   }
 }
 
-/**
- * Reinicia el contador a cero.
- */
 function reiniciarContador() {
   vasosTomados.value = 0
 }
 </script>
 
 <style scoped>
-/* Estilos base cyberpunk */
+/* Estilos previos + nuevos para el input */
 .cyber-card {
   background: rgba(17, 24, 39, 0.8);
   border: 1px solid #374151;
@@ -118,5 +124,23 @@ function reiniciarContador() {
 .cyber-btn {
   border-width: 2px;
   font-weight: 600;
+}
+
+.cyber-label {
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.cyber-input {
+  background: rgba(31, 41, 55, 0.7);
+  border: 1px solid #374151;
+  color: #e5e7eb;
+}
+
+.cyber-input:focus {
+  background: rgba(31, 41, 55, 0.9);
+  border-color: #38bdf8;
+  color: #e5e7eb;
+  box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.25);
 }
 </style>
