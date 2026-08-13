@@ -104,10 +104,20 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 
 const vasosTomados = ref(0)
 const metaDiaria = ref(8)
+
+/**
+ * Vigila la meta diaria para asegurar que nunca sea menor a 1.
+ * Si el usuario escribe un valor inválido (negativo o 0), lo corrige a 1.
+ */
+watch(metaDiaria, (nuevoValor) => {
+  if (nuevoValor < 1 || Number.isNaN(nuevoValor)) {
+    metaDiaria.value = 1
+  }
+})
 
 /**
  * Suma un vaso/refrigerante al contador.
