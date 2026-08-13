@@ -9,10 +9,40 @@
           </div>
 
           <div class="card-body">
-            <!-- Aquí iremos agregando el contador y controles -->
-            <p class="text-center cyber-status">
-              Sistema inicializado. Esperando datos del piloto...
-            </p>
+            <!-- Contador principal -->
+            <div class="text-center mb-4">
+              <h2 class="cyber-counter">
+                {{ vasosTomados }} refrigerantes
+              </h2>
+              <p class="cyber-status">
+                Nivel actual de refrigeración del piloto.
+              </p>
+            </div>
+
+            <!-- Botones de control -->
+            <div class="d-flex justify-content-center gap-2 mb-4">
+              <button
+                class="btn btn-outline-danger cyber-btn"
+                @click="reiniciarContador"
+              >
+                Reiniciar
+              </button>
+
+              <button
+                class="btn btn-outline-warning cyber-btn"
+                @click="restarVaso"
+                :disabled="vasosTomados === 0"
+              >
+                -1
+              </button>
+
+              <button
+                class="btn btn-outline-success cyber-btn"
+                @click="sumarVaso"
+              >
+                +1
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -21,7 +51,35 @@
 </template>
 
 <script setup>
-// Por ahora no hay lógica reactiva, solo estructura visual.
+import { ref } from 'vue'
+
+// Cantidad de "refrigerantes" (vasos) tomados hoy.
+// Usamos ref porque es un valor simple que vamos a modificar directamente.
+const vasosTomados = ref(0)
+
+/**
+ * Suma un vaso/refrigerante al contador.
+ */
+function sumarVaso() {
+  vasosTomados.value++
+}
+
+/**
+ * Resta un vaso/refrigerante al contador.
+ * Solo se ejecuta si hay al menos un vaso tomado.
+ */
+function restarVaso() {
+  if (vasosTomados.value > 0) {
+    vasosTomados.value--
+  }
+}
+
+/**
+ * Reinicia el contador a cero.
+ */
+function reiniciarContador() {
+  vasosTomados.value = 0
+}
 </script>
 
 <style scoped>
@@ -47,8 +105,18 @@
   margin-bottom: 0;
 }
 
+.cyber-counter {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
 .cyber-status {
   color: #93c5fd;
   font-size: 0.95rem;
+}
+
+.cyber-btn {
+  border-width: 2px;
+  font-weight: 600;
 }
 </style>
