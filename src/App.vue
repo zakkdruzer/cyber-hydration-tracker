@@ -1,14 +1,13 @@
 <template>
-  <!-- Contenedor principal donde iremos montando componentes -->
-  <div id="app"></div>
+  <CyberHydrationTracker />
 </template>
 
 <script setup>
-// Por ahora no hay lógica aquí, solo es un contenedor.
+import CyberHydrationTracker from './components/CyberHydrationTracker.vue'
 </script>
 
 <style>
-/* Reset básico opcional */
+/* Reset básico */
 body {
   margin: 0;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
