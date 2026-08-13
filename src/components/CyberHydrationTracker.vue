@@ -1,5 +1,11 @@
 <template>
-  <div class="container py-4">
+  <div
+    class="container py-4"
+    :class="{
+      'cyber-mode-optimal': metaAlcanzada,
+      'cyber-mode-normal': !metaAlcanzada
+    }"
+  >
     <div class="row justify-content-center">
       <div class="col-md-8 col-lg-6">
         <div class="card cyber-card">
@@ -73,6 +79,23 @@
                 </div>
               </div>
             </div>
+
+            <!-- Mensaje de meta alcanzada -->
+            <div
+              v-if="metaAlcanzada"
+              class="alert cyber-alert cyber-alert-success text-center"
+              role="alert"
+            >
+              <strong>¡Sistema en modo óptimo!</strong> Has alcanzado tu meta de hidratación cibernética.
+            </div>
+
+            <div
+              v-else
+              class="alert cyber-alert cyber-alert-warning text-center"
+              role="alert"
+            >
+              <strong>Atención:</strong> Aún no alcanzas la meta de refrigeración.
+            </div>
           </div>
         </div>
       </div>
@@ -100,19 +123,11 @@ function reiniciarContador() {
   vasosTomados.value = 0
 }
 
-/**
- * Calcula cuántos vasos faltan para alcanzar la meta.
- * Es un valor derivado, por eso usamos computed.
- */
 const vasosRestantes = computed(() => {
   const restantes = metaDiaria.value - vasosTomados.value
   return restantes > 0 ? restantes : 0
 })
 
-/**
- * Calcula el porcentaje de progreso de la meta.
- * También es un valor derivado.
- */
 const porcentajeProgreso = computed(() => {
   if (metaDiaria.value <= 0) return 0
   const progreso = (vasosTomados.value / metaDiaria.value) * 100
@@ -120,11 +135,19 @@ const porcentajeProgreso = computed(() => {
 })
 
 /**
- * Texto de estado que se muestra al usuario.
+ * Indica si la meta diaria ya fue alcanzada o superada.
  */
+const metaAlcanzada = computed(() => {
+  return vasosTomados.value >= metaDiaria.value && metaDiaria.value > 0
+})
+
 const textoEstado = computed(() => {
   if (metaDiaria.value <= 0) {
     return 'Define una meta válida para comenzar.'
+  }
+
+  if (metaAlcanzada.value) {
+    return 'Sistema en modo óptimo. Refrigeración completa.'
   }
 
   return `Faltan ${vasosRestantes.value} refrigerantes para alcanzar la meta.`
@@ -132,7 +155,19 @@ const textoEstado = computed(() => {
 </script>
 
 <style scoped>
-/* Estilos previos + barra de progreso */
+/* Modos cyberpunk */
+.cyber-mode-normal {
+  background: linear-gradient(135deg, #0b0f19 0%, #111827 100%);
+  min-height: 100vh;
+  color: #e5e7eb;
+}
+
+.cyber-mode-optimal {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+  min-height: 100vh;
+  color: #d1fae5;
+}
+
 .cyber-card {
   background: rgba(17, 24, 39, 0.8);
   border: 1px solid #374151;
@@ -196,5 +231,22 @@ const textoEstado = computed(() => {
   background: linear-gradient(90deg, #38bdf8, #22d3ee);
   color: #0b0f19;
   font-weight: 700;
+}
+
+.cyber-alert {
+  border: none;
+  font-weight: 600;
+}
+
+.cyber-alert-success {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.cyber-alert-warning {
+  background: rgba(251, 191, 36, 0.1);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.4);
 }
 </style>
